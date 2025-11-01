@@ -25,7 +25,6 @@ vim.api.nvim_set_keymap('n', 'eq', 'ma^v$"+y:lua CaptureIndent()<CR>`a', { norem
 --vim.api.nvim_set_keymap('n', 'w', 'ma$i<Right><CR><Esc>"+p:lua ApplyIndent()<CR>`a', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', 'ew', 'ma"+p<CR>`a', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n', '<Space>', 'v', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('n', '<Space>i', 'viw', { noremap = true, silent = true })
 vim.keymap.set('n', 'ti', ':Neotree toggle<CR>', { noremap = true, silent = true })
 
 vim.opt.expandtab = true          -- Convertir las pestañas en espacios
@@ -52,7 +51,7 @@ vim.api.nvim_set_keymap('v',';', '<Esc>', { noremap = true, silent = true })
 
 vim.api.nvim_set_keymap('i',"<Tab><BackSpace>", '<Right><Esc>:lua CaptureIndent()<CR>i<CR><Esc>:lua ApplyIndent()<CR><Up>o', { noremap = true, silent = true })
 
-vim.keymap.set("n", "ii", "viw", { noremap = true, silent = true })
+vim.keymap.set("n", "it", "viw", { noremap = true, silent = true })
 vim.keymap.set("n", "<BackSpace>", ":call append(line('.'), repeat(' ', indent('.')))<CR>j", { noremap = true, silent = true })
 vim.api.nvim_set_keymap('v',"<BackSpace>", '<Del>h', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('n','o', 'b', { noremap = true, silent = true })
@@ -66,7 +65,7 @@ vim.api.nvim_set_keymap('v','ip', '$', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('v','io', '^', { noremap = true, silent = true })
 
 vim.api.nvim_set_keymap('i','<Tab>d', '=', { noremap = true, silent = true })
-vim.api.nvim_set_keymap('i','<Tab>t', '<CR>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('i','<Tab>u', '``<Left>', { noremap = true, silent = true })
 
 vim.api.nvim_set_keymap('i','<Tab>s', '.', { noremap = true, silent = true })
 vim.api.nvim_set_keymap('i','<Tab>a', ':', { noremap = true, silent = true })

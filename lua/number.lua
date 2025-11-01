@@ -3,22 +3,18 @@ _G.input_activo = false
 
 function _G.toggle_input_relativo()
     local buf = vim.api.nvim_get_current_buf()
-    local keys = { "m","n","b","u","p","o","k","j","g","l" }
+    local keys = { m= "1", n= "2", b= "3", u= "4", p= "5", o= "6", k= "7", j= "8", g= "9", l= "0" }
 
     if not _G.input_activo then
-        vim.api.nvim_buf_set_keymap(buf, "i", "m", "1", { noremap = true, silent = true })
-        vim.api.nvim_buf_set_keymap(buf, "i", "n", "2", { noremap = true, silent = true })
-        vim.api.nvim_buf_set_keymap(buf, "i", "b", "3", { noremap = true, silent = true })
-        vim.api.nvim_buf_set_keymap(buf, "i", "u", "4", { noremap = true, silent = true })
-        vim.api.nvim_buf_set_keymap(buf, "i", "p", "5", { noremap = true, silent = true })
-        vim.api.nvim_buf_set_keymap(buf, "i", "o", "6", { noremap = true, silent = true })
-        vim.api.nvim_buf_set_keymap(buf, "i", "k", "7", { noremap = true, silent = true })
-        vim.api.nvim_buf_set_keymap(buf, "i", "j", "8", { noremap = true, silent = true })
-        vim.api.nvim_buf_set_keymap(buf, "i", "g", "9", { noremap = true, silent = true })
-        vim.api.nvim_buf_set_keymap(buf, "i", "l", "0", { noremap = true, silent = true })
+        for key, val in pairs(keys) do
+            vim.api.nvim_buf_set_keymap(buf, "i", key, val, { noremap = true, silent = true })
+        end
     else
-        for _, key in ipairs(keys) do
-            vim.api.nvim_buf_del_keymap(buf, "i", key)
+        for key, _ in pairs(keys) do
+            -- Solo eliminar si el mapeo existe
+            if vim.fn.maparg(key, "i", false, true).buffer == 1 then
+                vim.api.nvim_buf_del_keymap(buf, "i", key)
+            end
         end
     end
 
